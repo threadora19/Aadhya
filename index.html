@@ -1,0 +1,1029 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>THREADORA — Where Yarn Becomes Art</title>
+<meta name="description" content="Threadora — handcrafted crochet pieces made with love, one stitch at a time." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,900;1,400;1,700&family=DM+Sans:wght@300;400;500;600;700&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --rose: #C2847A;
+    --rose-deep: #A86B61;
+    --cream: #F5ECD7;
+    --cream-soft: #FAF4E6;
+    --espresso: #2C1A12;
+    --terracotta: #B5532A;
+    --sage: #8A9A7B;
+    --ink: #1a0f08;
+    --line: rgba(44,26,18,.18);
+    --shadow: 0 30px 60px -20px rgba(44,26,18,.25);
+  }
+
+  *{ box-sizing: border-box; margin: 0; padding: 0; }
+  html{ scroll-behavior: smooth; }
+  body{
+    font-family: 'DM Sans', system-ui, sans-serif;
+    background: var(--cream-soft);
+    color: var(--espresso);
+    overflow-x: hidden;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    cursor: none;
+  }
+  @media (max-width: 820px){ body{ cursor: auto; } }
+
+  img{ max-width: 100%; display: block; }
+  a{ color: inherit; text-decoration: none; }
+  button{ font: inherit; cursor: pointer; border: none; background: none; color: inherit; }
+
+  ::selection{ background: var(--rose); color: var(--cream); }
+
+  h1,h2,h3,h4{
+    font-family: 'Playfair Display', serif;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    line-height: 1.1;
+    color: var(--espresso);
+  }
+
+  /* Cursor */
+  .cursor-dot, .cursor-ring{
+    position: fixed; top: 0; left: 0; pointer-events: none;
+    z-index: 9999; border-radius: 50%;
+    transform: translate(-50%, -50%);
+    mix-blend-mode: multiply;
+  }
+  .cursor-dot{ width: 8px; height: 8px; background: var(--rose-deep); }
+  .cursor-ring{
+    width: 36px; height: 36px;
+    border: 1.5px solid var(--rose-deep);
+    transition: transform .25s ease, width .3s ease, height .3s ease;
+  }
+  .cursor-ring.hover{ width: 60px; height: 60px; background: rgba(194,132,122,.12); }
+
+  /* Nav */
+  .nav{
+    position: fixed; top: 0; left: 0; right: 0;
+    padding: 18px 36px;
+    display: flex; align-items: center; justify-content: space-between;
+    z-index: 100;
+    transform: translateY(-110%);
+    transition: transform .5s cubic-bezier(.2,.8,.2,1);
+    background: rgba(245,236,215,.65);
+    backdrop-filter: blur(14px) saturate(140%);
+    -webkit-backdrop-filter: blur(14px) saturate(140%);
+    border-bottom: 1px solid rgba(44,26,18,.08);
+  }
+  .nav.show{ transform: translateY(0); }
+  .nav-logo{
+    font-family: 'Playfair Display', serif;
+    font-style: italic; font-weight: 700;
+    font-size: 1.4rem; letter-spacing: .12em; text-transform: uppercase;
+  }
+  .nav-links{ display: flex; gap: 28px; font-size: .85rem; letter-spacing: .14em; text-transform: uppercase; }
+  .nav-links a{ position: relative; padding: 4px 0; }
+  .nav-links a::after{
+    content: ''; position: absolute; left: 0; bottom: 0;
+    width: 0; height: 1px; background: var(--espresso);
+    transition: width .3s ease;
+  }
+  .nav-links a:hover::after{ width: 100%; }
+  @media (max-width: 720px){
+    .nav{ padding: 14px 20px; }
+    .nav-links{ display: none; }
+  }
+
+  /* Hero */
+  .hero{
+    position: relative;
+    height: 100vh; min-height: 640px;
+    overflow: hidden;
+    display: flex; align-items: center; justify-content: center;
+    text-align: center;
+    color: var(--cream);
+  }
+  .hero-bg{
+    position: absolute; inset: 0;
+    overflow: hidden;
+    background: var(--ink);
+    z-index: 0;
+  }
+  .hero-bg-fill{
+    position: absolute; inset: -6%;
+    width: 112%; height: 112%;
+    object-fit: cover;
+    filter: blur(46px) brightness(.55) saturate(.85);
+  }
+  .hero-bg-main{
+    position: absolute;
+    top: 50%; left: 50%;
+    width: 88vh;
+    height: auto;
+    transform: translate(-50%, -50%) rotate(-90deg);
+    box-shadow: 0 40px 100px rgba(0,0,0,.5);
+  }
+  @media (max-width: 720px){ .hero-bg-main{ width: 75vh; } }
+  .hero::before{
+    content: ''; position: absolute; inset: 0;
+    background: linear-gradient(180deg, rgba(44,26,18,.35) 0%, rgba(44,26,18,.55) 60%, rgba(44,26,18,.7) 100%);
+    z-index: 1;
+  }
+  .hero-inner{ position: relative; z-index: 2; padding: 0 24px; max-width: 1100px; }
+
+  .eyebrow{
+    font-size: .78rem; letter-spacing: .42em; text-transform: uppercase;
+    color: var(--cream);
+    opacity: 0; transform: translateY(10px);
+    animation: fadeUp .9s .2s forwards;
+  }
+  .brand-name{
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    font-size: clamp(2.4rem, 11vw, 8.5rem);
+    line-height: .95;
+    letter-spacing: .04em;
+    margin: 18px 0 14px;
+    color: var(--cream);
+    display: block;
+    white-space: nowrap;
+    text-align: center;
+  }
+  .brand-name span{
+    display: inline-block;
+    opacity: 0;
+    transform: translateY(60%) rotateX(-60deg);
+    transform-origin: 50% 100%;
+    animation: letterIn 1s cubic-bezier(.2,.8,.2,1) forwards;
+  }
+  @keyframes letterIn{ to{ opacity: 1; transform: translateY(0) rotateX(0); } }
+  .tagline{
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: clamp(1.05rem, 1.8vw, 1.5rem);
+    color: var(--cream);
+    opacity: 0; filter: blur(8px);
+    animation: blurIn 1.4s 1.6s forwards;
+  }
+  @keyframes blurIn{ to{ opacity: .95; filter: blur(0); } }
+  @keyframes fadeUp{ to{ opacity: 1; transform: translateY(0); } }
+
+  .hero-sub{
+    margin-top: 18px;
+    color: rgba(245,236,215,.78);
+    font-size: 1rem;
+    max-width: 44ch; margin-left: auto; margin-right: auto;
+    opacity: 0; animation: fadeUp 1s 2s forwards;
+  }
+
+  .scroll-cta{
+    position: absolute; bottom: 40px; left: 50%; transform: translateX(-50%);
+    display: flex; flex-direction: column; align-items: center; gap: 14px;
+    z-index: 3;
+    opacity: 0; animation: fadeUp 1s 2.4s forwards;
+  }
+  .scroll-cta-text{ font-size: .72rem; letter-spacing: .35em; text-transform: uppercase; color: var(--cream); }
+  .scroll-line{
+    width: 1px; height: 60px;
+    background: linear-gradient(to bottom, transparent, var(--cream));
+    position: relative; overflow: hidden;
+  }
+  .scroll-line::after{
+    content: ''; position: absolute; top: -50%; left: 0;
+    width: 100%; height: 50%;
+    background: var(--rose);
+    animation: yarnDrop 2.2s ease-in-out infinite;
+  }
+  @keyframes yarnDrop{ 0%{top:-50%} 100%{top:100%} }
+
+  /* Sections */
+  section{ padding: 140px 36px; position: relative; }
+  @media (max-width: 720px){ section{ padding: 90px 20px; } }
+  .container{ max-width: 1240px; margin: 0 auto; }
+
+  .section-eyebrow{
+    font-size: .78rem; letter-spacing: .42em; text-transform: uppercase;
+    color: var(--rose-deep); margin-bottom: 18px;
+    display: inline-flex; align-items: center; gap: 14px;
+  }
+  .section-eyebrow::before{ content:''; width:36px; height:1px; background: var(--rose-deep); }
+  .section-title{
+    font-size: clamp(2rem, 5vw, 4rem);
+    margin-bottom: 24px;
+    max-width: 18ch;
+  }
+
+  .reveal{
+    opacity: 0; transform: translateY(40px);
+    transition: opacity 1s cubic-bezier(.2,.8,.2,1), transform 1s cubic-bezier(.2,.8,.2,1);
+  }
+  .reveal.visible{ opacity: 1; transform: translateY(0); }
+
+  .stitch-divider{
+    width: 100%; max-width: 1240px; margin: 0 auto;
+    display: block; height: 30px;
+  }
+  .stitch-divider path{
+    stroke: var(--rose-deep); stroke-width: 1.5; fill: none;
+    stroke-dasharray: 6 6;
+    stroke-dashoffset: 1000;
+    transition: stroke-dashoffset 2s ease;
+  }
+  .stitch-divider.visible path{ stroke-dashoffset: 0; }
+
+  /* About */
+  .about{ background: var(--cream); }
+  .about-grid{
+    display: grid; grid-template-columns: 1.1fr 1fr; gap: 80px; align-items: center;
+  }
+  @media (max-width: 900px){ .about-grid{ grid-template-columns: 1fr; gap: 50px; } }
+  .about-text p{
+    font-size: 1.1rem; color: rgba(44,26,18,.8); margin-bottom: 18px;
+    max-width: 52ch;
+  }
+  .quote-card{
+    position: relative;
+    background: var(--cream-soft);
+    padding: 36px 32px;
+    box-shadow: var(--shadow);
+    transform: rotate(-1deg);
+    background-image:
+      radial-gradient(circle at 12px 12px, rgba(194,132,122,.18) 1.2px, transparent 1.5px),
+      radial-gradient(circle at 22px 22px, rgba(194,132,122,.1) 1px, transparent 1.5px);
+    background-size: 24px 24px;
+    margin-top: 30px;
+  }
+  .quote-card blockquote{
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 1.2rem;
+    line-height: 1.45;
+  }
+  .quote-card cite{
+    display: block; margin-top: 14px;
+    font-family: 'Caveat', cursive; font-size: 1.2rem;
+    color: var(--rose-deep); font-style: normal;
+  }
+  .about-portrait{
+    position: relative;
+    aspect-ratio: 4/5;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    background: var(--cream-soft);
+  }
+  .about-portrait img{
+    width: 100%; height: 100%; object-fit: cover;
+    transition: transform 1.4s cubic-bezier(.2,.8,.2,1);
+  }
+  .about-portrait:hover img{ transform: scale(1.04); }
+  .about-portrait-tag{
+    position: absolute; bottom: 18px; left: 18px;
+    background: rgba(245,236,215,.92);
+    color: var(--espresso);
+    font-family: 'Caveat', cursive;
+    font-size: 1.15rem;
+    padding: 6px 14px;
+    border-radius: 999px;
+  }
+  .stitch-underline{
+    display: inline-block; position: relative; padding-bottom: 6px;
+  }
+  .stitch-underline::after{
+    content: ''; position: absolute; left: 0; bottom: 0; height: 6px; width: 100%;
+    background-image: linear-gradient(90deg, var(--rose) 50%, transparent 50%);
+    background-size: 12px 2px; background-repeat: repeat-x;
+    background-position: 0 100%;
+  }
+
+  /* Products */
+  .products{ background: var(--cream-soft); }
+  .product-head{
+    display: flex; justify-content: space-between; align-items: flex-end;
+    flex-wrap: wrap; gap: 24px; margin-bottom: 60px;
+  }
+  .product-head p{ max-width: 40ch; color: rgba(44,26,18,.7); }
+
+  .grid{
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: 22px;
+  }
+  @media (max-width: 900px){ .grid{ grid-template-columns: repeat(6, 1fr); } }
+  @media (max-width: 560px){ .grid{ grid-template-columns: 1fr; gap: 18px; } }
+
+  .card{
+    position: relative;
+    overflow: hidden;
+    background: #fff;
+    box-shadow: 0 8px 30px -10px rgba(44,26,18,.18);
+    transform-style: preserve-3d;
+    transition: transform .5s cubic-bezier(.2,.8,.2,1), box-shadow .5s ease;
+    will-change: transform;
+  }
+  .card:hover{ box-shadow: 0 30px 60px -20px rgba(44,26,18,.35); }
+
+  .card{ grid-column: span 6; aspect-ratio: 4/5; }
+  .card.tall{ grid-column: span 4; aspect-ratio: 3/4.5; }
+  .card.wide{ grid-column: span 8; aspect-ratio: 4/3; }
+  .card.short{ grid-column: span 4; aspect-ratio: 1/1; }
+  .card.feature{ grid-column: span 6; aspect-ratio: 4/4.2; }
+
+  @media (max-width: 900px){
+    .card,.card.tall,.card.wide,.card.short,.card.feature{ grid-column: span 6; aspect-ratio: 4/5; }
+  }
+  @media (max-width: 560px){
+    .card,.card.tall,.card.wide,.card.short,.card.feature{ grid-column: span 1; aspect-ratio: 4/5; }
+  }
+
+  .card-img-wrap{
+    position: absolute; inset: 0; overflow: hidden;
+    background: var(--cream);
+    clip-path: inset(100% 0 0 0);
+    transition: clip-path 1.2s cubic-bezier(.7,0,.3,1);
+  }
+  .card.visible .card-img-wrap{ clip-path: inset(0 0 0 0); }
+
+  .card-img-fill{
+    position: absolute; inset: -8%;
+    width: 116%; height: 116%;
+    object-fit: cover;
+    filter: blur(28px) brightness(.95) saturate(1.05);
+    transform: scale(1.05);
+    z-index: 0;
+  }
+  .card-img-main{
+    position: absolute; inset: 0;
+    width: 100%; height: 100%;
+    object-fit: contain;
+    padding: 5%;
+    z-index: 1;
+    transition: transform 1.4s cubic-bezier(.2,.8,.2,1);
+  }
+  .card:hover .card-img-main{ transform: scale(1.04); }
+
+  .card-overlay{
+    position: absolute; inset: 0;
+    background: linear-gradient(180deg, transparent 50%, rgba(44,26,18,.85) 100%);
+    display: flex; flex-direction: column; justify-content: flex-end;
+    padding: 24px;
+    color: var(--cream);
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity .5s ease, transform .5s ease;
+    z-index: 2;
+  }
+  .card:hover .card-overlay{ opacity: 1; transform: translateY(0); }
+
+  .card-name{
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem; font-weight: 600;
+    margin-bottom: 4px;
+  }
+  .card-meta{
+    display: flex; justify-content: space-between; align-items: center;
+    margin-bottom: 14px;
+    font-size: .9rem; opacity: .9;
+  }
+  .card-price{ font-weight: 600; }
+  .card-cta{
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 10px 18px;
+    background: var(--cream); color: var(--espresso);
+    font-size: .78rem; letter-spacing: .2em; text-transform: uppercase; font-weight: 600;
+    border-radius: 999px;
+    align-self: flex-start;
+    transition: background .3s ease, color .3s ease, transform .3s ease;
+  }
+  .card-cta:hover{ background: var(--rose); color: var(--cream); transform: translateY(-2px); }
+
+  .card-tag{
+    position: absolute; top: 16px; left: 16px; z-index: 3;
+    background: rgba(245,236,215,.92);
+    color: var(--espresso);
+    font-size: .68rem; letter-spacing: .25em; text-transform: uppercase; font-weight: 600;
+    padding: 6px 12px; border-radius: 999px;
+  }
+  .swatches{
+    position: absolute; top: 16px; right: 16px; z-index: 3;
+    display: flex; gap: 6px;
+    background: rgba(245,236,215,.92);
+    padding: 6px 10px; border-radius: 999px;
+  }
+  .swatch{
+    width: 12px; height: 12px; border-radius: 50%;
+    box-shadow: 0 0 0 1px rgba(44,26,18,.15);
+  }
+  .colour-note{
+    position: absolute; bottom: 16px; left: 16px; z-index: 3;
+    background: rgba(245,236,215,.92);
+    color: var(--espresso);
+    font-size: .68rem; letter-spacing: .2em; text-transform: uppercase; font-weight: 600;
+    padding: 6px 12px; border-radius: 999px;
+  }
+  .card:hover .colour-note{ opacity: 0; transition: opacity .3s ease; }
+
+  /* Why Handmade */
+  .why{ background: var(--cream); }
+  .why-grid{
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px;
+    margin-top: 40px;
+  }
+  @media (max-width: 900px){ .why-grid{ grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 560px){ .why-grid{ grid-template-columns: 1fr; } }
+  .why-item{
+    background: var(--cream-soft);
+    padding: 30px 24px;
+    border-top: 2px solid var(--rose);
+  }
+  .why-item h4{
+    font-family: 'Playfair Display', serif;
+    font-size: 1.15rem; font-style: italic;
+    margin-bottom: 8px;
+  }
+  .why-item p{ font-size: .92rem; color: rgba(44,26,18,.75); }
+
+  /* Values / Community */
+  .values{
+    background: linear-gradient(180deg, var(--cream-soft) 0%, var(--rose) 100%);
+    color: var(--espresso);
+  }
+  .values-grid{
+    display: grid; grid-template-columns: 1.1fr 1fr; gap: 80px; align-items: center;
+  }
+  @media (max-width: 900px){ .values-grid{ grid-template-columns: 1fr; gap: 60px; } }
+
+  .pull-quote{
+    background: var(--cream-soft);
+    padding: 32px 36px;
+    border-left: 3px solid var(--terracotta);
+    box-shadow: var(--shadow);
+    margin-top: 26px;
+  }
+  .pull-quote p{
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 1.15rem;
+    line-height: 1.5;
+  }
+
+  .yarn-illo{
+    position: relative;
+    width: 100%; aspect-ratio: 1/1;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .yarn-ball{
+    position: relative;
+    width: 70%; aspect-ratio: 1/1;
+    border-radius: 50%;
+    background:
+      radial-gradient(circle at 30% 30%, rgba(255,255,255,.5), transparent 50%),
+      repeating-linear-gradient(45deg, var(--rose-deep) 0, var(--rose-deep) 8px, var(--rose) 8px, var(--rose) 16px);
+    box-shadow: 0 30px 60px -20px rgba(44,26,18,.4), inset -20px -30px 50px rgba(44,26,18,.25);
+    animation: gentleFloat 6s ease-in-out infinite;
+  }
+  .yarn-ball::before, .yarn-ball::after{
+    content: ''; position: absolute; border-radius: 50%;
+    border: 2px solid rgba(44,26,18,.15);
+  }
+  .yarn-ball::before{ inset: 12%; border-style: dashed; }
+  .yarn-ball::after{ inset: 28%; border-style: dotted; }
+  .yarn-thread{
+    position: absolute; left: -10%; bottom: 18%;
+    width: 80%; height: 80px;
+    border: 2px solid var(--rose-deep);
+    border-color: transparent transparent var(--rose-deep) transparent;
+    border-radius: 50%;
+    transform: rotate(-12deg);
+  }
+  @keyframes gentleFloat{
+    0%,100%{ transform: translateY(0) rotate(-3deg); }
+    50%{ transform: translateY(-12px) rotate(3deg); }
+  }
+
+  /* Closing line */
+  .closing{
+    background: var(--cream);
+    text-align: center;
+  }
+  .closing h2{ font-size: clamp(1.8rem, 4vw, 3rem); max-width: 22ch; margin: 0 auto 16px; }
+  .closing p{ max-width: 50ch; margin: 0 auto; color: rgba(44,26,18,.75); }
+
+  /* Contact */
+  .contact{
+    background: var(--espresso);
+    color: var(--cream);
+    text-align: center;
+    overflow: hidden;
+  }
+  .contact .section-eyebrow{ color: var(--rose); }
+  .contact .section-eyebrow::before{ background: var(--rose); }
+
+  .contact-title{
+    font-size: clamp(2.5rem, 8vw, 6.5rem);
+    line-height: .95;
+    color: var(--cream);
+    margin: 0 auto 36px;
+    max-width: 14ch;
+  }
+  .outline-text{
+    -webkit-text-stroke: 1.5px var(--cream);
+    color: transparent;
+    font-style: italic;
+  }
+  .contact-grid{
+    display: grid; grid-template-columns: 1fr auto 1fr; gap: 60px;
+    align-items: center; margin-top: 60px;
+    text-align: left;
+  }
+  @media (max-width: 800px){ .contact-grid{ grid-template-columns: 1fr; text-align: center; gap: 40px; } }
+  .contact-block h4{ color: var(--cream); font-size: 1.25rem; margin-bottom: 8px; font-style: italic; }
+  .contact-block p{ color: rgba(245,236,215,.7); font-size: .95rem; }
+  .contact-divider{ width: 1px; height: 200px; background: rgba(245,236,215,.2); }
+  @media (max-width: 800px){ .contact-divider{ display: none; } }
+  .qr-wrap{
+    background: var(--cream); padding: 18px; display: inline-block;
+    box-shadow: var(--shadow);
+  }
+  .qr-wrap img{ width: 180px; height: 180px; object-fit: contain; }
+  .qr-caption{
+    margin-top: 14px;
+    font-family: 'Caveat', cursive;
+    font-size: 1.2rem;
+    color: var(--rose);
+  }
+
+  .wa-btn{
+    position: relative;
+    display: inline-flex; align-items: center; gap: 14px;
+    padding: 22px 44px;
+    background: var(--terracotta);
+    color: var(--cream);
+    font-size: .9rem; letter-spacing: .25em; text-transform: uppercase; font-weight: 600;
+    border-radius: 999px;
+    transition: transform .25s ease, background .3s ease;
+    will-change: transform;
+  }
+  .wa-btn::before, .wa-btn::after{
+    content: ''; position: absolute; inset: -4px; border-radius: 999px;
+    border: 1px solid var(--terracotta); opacity: 0;
+    animation: pulseRing 2.4s ease-out infinite;
+  }
+  .wa-btn::after{ inset: -10px; animation-delay: 1s; }
+  @keyframes pulseRing{
+    0%{ transform: scale(.95); opacity: .7; }
+    100%{ transform: scale(1.25); opacity: 0; }
+  }
+  .wa-btn:hover{ background: #9a4422; }
+
+  /* Footer */
+  footer{
+    background: var(--ink); color: rgba(245,236,215,.6);
+    padding: 50px 36px 36px;
+    text-align: center;
+  }
+  .footer-brand{
+    font-family: 'Playfair Display', serif;
+    font-style: italic; font-weight: 700;
+    font-size: 2rem; color: var(--cream);
+    letter-spacing: .12em;
+    margin-bottom: 8px;
+  }
+  .footer-tag{
+    font-family: 'Caveat', cursive;
+    font-size: 1.2rem; color: var(--rose);
+    margin-bottom: 22px;
+  }
+  .footer-meta{ font-size: .76rem; letter-spacing: .2em; text-transform: uppercase; }
+</style>
+</head>
+<body>
+
+<div class="cursor-dot" id="cursorDot"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<nav class="nav" id="nav">
+  <a href="#top" class="nav-logo">Threadora</a>
+  <div class="nav-links">
+    <a href="#about">Story</a>
+    <a href="#shop">Shop</a>
+    <a href="#community">Community</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="hero-bg" id="heroBg">
+    <img class="hero-bg-fill" src="https://imgproxy.gamma.app/resize/quality:60/resizing_type:fit/width:600/https://cdn.gamma.app/3kjqfvk4hgvlzyf/fb8b00bebc2240708c654a80e7ce8614/original/PHOTO-2026-04-27-16-26-24.jpg" alt="" aria-hidden="true" />
+    <img class="hero-bg-main" src="https://imgproxy.gamma.app/resize/quality:85/resizing_type:fit/height:1600/https://cdn.gamma.app/3kjqfvk4hgvlzyf/fb8b00bebc2240708c654a80e7ce8614/original/PHOTO-2026-04-27-16-26-24.jpg" alt="" />
+  </div>
+  <div class="hero-inner">
+    <div class="eyebrow">Handmade · Hyderabad · Est. 2026</div>
+    <h1 class="brand-name" aria-label="Threadora">
+      <span style="animation-delay:.4s">T</span><span style="animation-delay:.5s">H</span><span style="animation-delay:.6s">R</span><span style="animation-delay:.7s">E</span><span style="animation-delay:.8s">A</span><span style="animation-delay:.9s">D</span><span style="animation-delay:1s">O</span><span style="animation-delay:1.1s">R</span><span style="animation-delay:1.2s">A</span>
+    </h1>
+    <p class="tagline">Where yarn becomes art.</p>
+    <p class="hero-sub">Handcrafted crochet pieces made with love, one stitch at a time. Each creation is uniquely yours.</p>
+  </div>
+  <a href="#about" class="scroll-cta">
+    <span class="scroll-cta-text">Unwind</span>
+    <span class="scroll-line"></span>
+  </a>
+</header>
+
+<!-- About -->
+<section class="about" id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-text reveal">
+        <div class="section-eyebrow">Our Story</div>
+        <h2 class="section-title">Handmade with love, <span class="stitch-underline">designed for you</span>.</h2>
+        <p>Every loop, every knot, every colour choice is made with intention — because you deserve something truly special.</p>
+        <div class="quote-card">
+          <blockquote>"Every texture tells a story. Every stitch is placed with purpose."</blockquote>
+          <cite>— the Threadora studio</cite>
+        </div>
+      </div>
+      <div class="reveal" style="transition-delay:.2s">
+        <div class="about-portrait">
+          <img src="https://imgproxy.gamma.app/resize/quality:85/resizing_type:fit/width:1000/https://cdn.gamma.app/3kjqfvk4hgvlzyf/edited-images/EaWbRQuC5kpbISti.png" alt="Threadora illustration" loading="lazy" />
+          <span class="about-portrait-tag">made by hand</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<svg class="stitch-divider reveal" viewBox="0 0 1240 30" preserveAspectRatio="none" aria-hidden="true">
+  <path d="M0,15 Q 155,0 310,15 T 620,15 T 930,15 T 1240,15"/>
+</svg>
+
+<!-- Products -->
+<section class="products" id="shop">
+  <div class="container">
+    <div class="product-head">
+      <div class="reveal">
+        <div class="section-eyebrow">The Collection</div>
+        <h2 class="section-title">Pieces in <em>bloom</em>.</h2>
+      </div>
+      <p class="reveal" style="transition-delay:.15s">Each item is crocheted by hand. Colour options are available on most pieces — just message us.</p>
+    </div>
+
+    <div class="grid" id="grid">
+
+      <!-- Flower Hair Clips -->
+      <article class="card feature reveal" data-tilt>
+        <span class="card-tag">Bestseller</span>
+        <span class="swatches">
+          <span class="swatch" style="background:#C2847A"></span>
+          <span class="swatch" style="background:#F5ECD7"></span>
+          <span class="swatch" style="background:#8A9A7B"></span>
+          <span class="swatch" style="background:#B5532A"></span>
+        </span>
+        <div class="card-img-wrap">
+          <img class="card-img-fill" src="https://imgproxy.gamma.app/resize/quality:60/resizing_type:fit/width:400/https://cdn.gamma.app/3kjqfvk4hgvlzyf/734567e55c7c4308a917628e0942a4c7/original/PHOTO-2026-04-27-16-26-58.jpg" alt="" aria-hidden="true">
+          <img class="card-img-main" src="https://imgproxy.gamma.app/resize/quality:85/resizing_type:fit/width:1200/https://cdn.gamma.app/3kjqfvk4hgvlzyf/734567e55c7c4308a917628e0942a4c7/original/PHOTO-2026-04-27-16-26-58.jpg" alt="Flower hair clips" loading="lazy">
+        </div>
+        <span class="colour-note">Colour options available</span>
+        <div class="card-overlay">
+          <div class="card-name">Flower Hair Clips</div>
+          <div class="card-meta"><span class="card-price">Rs 100 each</span><span>Hair</span></div>
+          <a class="card-cta" href="https://wa.me/919901046979?text=Hi%20Threadora%2C%20I%27d%20like%20to%20order%20the%20Flower%20Hair%20Clips" target="_blank" rel="noopener">Order on WhatsApp →</a>
+        </div>
+      </article>
+
+      <!-- Hairbands - little girl -->
+      <article class="card tall reveal" data-tilt>
+        <span class="card-tag">Worn</span>
+        <div class="card-img-wrap">
+          <img class="card-img-fill" src="https://imgproxy.gamma.app/resize/quality:60/resizing_type:fit/width:400/https://cdn.gamma.app/3kjqfvk4hgvlzyf/5257133bac1a4df1ad49861987984e07/original/Screenshot-2026-04-27-at-6.24.32-PM.png" alt="" aria-hidden="true">
+          <img class="card-img-main" src="https://imgproxy.gamma.app/resize/quality:85/resizing_type:fit/width:900/https://cdn.gamma.app/3kjqfvk4hgvlzyf/5257133bac1a4df1ad49861987984e07/original/Screenshot-2026-04-27-at-6.24.32-PM.png" alt="Child wearing flower hairband" loading="lazy">
+        </div>
+        <div class="card-overlay">
+          <div class="card-name">Hairband</div>
+          <div class="card-meta"><span class="card-price">Rs 160 each</span><span>Hair</span></div>
+          <a class="card-cta" href="https://wa.me/919901046979?text=Hi%20Threadora%2C%20I%27d%20like%20to%20order%20a%20Hairband" target="_blank" rel="noopener">Order →</a>
+        </div>
+      </article>
+
+      <!-- Hair Clips alt 2 -->
+      <article class="card short reveal" data-tilt>
+        <div class="card-img-wrap">
+          <img class="card-img-fill" src="https://imgproxy.gamma.app/resize/quality:60/resizing_type:fit/width:400/https://cdn.gamma.app/3kjqfvk4hgvlzyf/8d8df8eabfc54c538c4aa66f376879b4/original/PHOTO-2026-04-27-16-24-29.jpg" alt="" aria-hidden="true">
+          <img class="card-img-main" src="https://imgproxy.gamma.app/resize/quality:85/resizing_type:fit/width:700/https://cdn.gamma.app/3kjqfvk4hgvlzyf/8d8df8eabfc54c538c4aa66f376879b4/original/PHOTO-2026-04-27-16-24-29.jpg" alt="Hair clips" loading="lazy">
+        </div>
+        <div class="card-overlay">
+          <div class="card-name">Hair Clips</div>
+          <div class="card-meta"><span class="card-price">Rs 100 each</span><span>Hair</span></div>
+          <a class="card-cta" href="https://wa.me/919901046979?text=Hi%20Threadora%2C%20I%27d%20like%20to%20order%20Hair%20Clips" target="_blank" rel="noopener">Order →</a>
+        </div>
+      </article>
+
+      <!-- Hairbands - pink on table -->
+      <article class="card wide reveal" data-tilt>
+        <span class="card-tag">Hairband</span>
+        <div class="card-img-wrap">
+          <img class="card-img-fill" src="https://imgproxy.gamma.app/resize/quality:60/resizing_type:fit/width:400/https://cdn.gamma.app/3kjqfvk4hgvlzyf/9113d7e63d7744a1b4bed99dbf8ffafa/optimized/IMG_6274.jpg" alt="" aria-hidden="true">
+          <img class="card-img-main" src="https://imgproxy.gamma.app/resize/quality:85/resizing_type:fit/width:1400/https://cdn.gamma.app/3kjqfvk4hgvlzyf/9113d7e63d7744a1b4bed99dbf8ffafa/optimized/IMG_6274.jpg" alt="Pink crochet hairband" loading="lazy">
+        </div>
+        <div class="card-overlay">
+          <div class="card-name">Hairbands</div>
+          <div class="card-meta"><span class="card-price">Rs 160 each</span><span>Hair</span></div>
+          <a class="card-cta" href="https://wa.me/919901046979?text=Hi%20Threadora%2C%20I%27d%20like%20to%20order%20Hairbands" target="_blank" rel="noopener">Order on WhatsApp →</a>
+        </div>
+      </article>
+
+      <!-- Pouch main -->
+      <article class="card short reveal" data-tilt>
+        <span class="swatches">
+          <span class="swatch" style="background:#C2847A"></span>
+          <span class="swatch" style="background:#2C1A12"></span>
+          <span class="swatch" style="background:#F5ECD7"></span>
+        </span>
+        <div class="card-img-wrap">
+          <img class="card-img-fill" src="https://imgproxy.gamma.app/resize/quality:60/resizing_type:fit/width:400/https://cdn.gamma.app/3kjqfvk4hgvlzyf/932042da555c422e904c36417c04b8a9/original/PHOTO-2026-04-27-16-24-18.jpg" alt="" aria-hidden="true">
+          <img class="card-img-main" src="https://imgproxy.gamma.app/resize/quality:85/resizing_type:fit/width:1000/https://cdn.gamma.app/3kjqfvk4hgvlzyf/932042da555c422e904c36417c04b8a9/original/PHOTO-2026-04-27-16-24-18.jpg" alt="Crochet pouch" loading="lazy">
+        </div>
+        <span class="colour-note">Colour options available</span>
+        <div class="card-overlay">
+          <div class="card-name">Pouch</div>
+          <div class="card-meta"><span class="card-price">Rs 180</span><span>Carry</span></div>
+          <a class="card-cta" href="https://wa.me/919901046979?text=Hi%20Threadora%2C%20I%27d%20like%20to%20order%20a%20Pouch" target="_blank" rel="noopener">Order →</a>
+        </div>
+      </article>
+
+      <!-- Coaster Bouquet -->
+      <article class="card feature reveal" data-tilt>
+        <span class="card-tag">Floral</span>
+        <div class="card-img-wrap">
+          <img class="card-img-fill" src="https://imgproxy.gamma.app/resize/quality:60/resizing_type:fit/width:400/https://cdn.gamma.app/3kjqfvk4hgvlzyf/61ce1bc2bd1846cebb53ce0f7027ce72/original/PHOTO-2026-04-27-16-24-50.jpg" alt="" aria-hidden="true">
+          <img class="card-img-main" src="https://imgproxy.gamma.app/resize/quality:85/resizing_type:fit/width:1200/https://cdn.gamma.app/3kjqfvk4hgvlzyf/61ce1bc2bd1846cebb53ce0f7027ce72/original/PHOTO-2026-04-27-16-24-50.jpg" alt="Coaster bouquet" loading="lazy">
+        </div>
+        <div class="card-overlay">
+          <div class="card-name">Floral Coaster</div>
+          <div class="card-meta"><span class="card-price">Rs 150</span><span>Home</span></div>
+          <a class="card-cta" href="https://wa.me/919901046979?text=Hi%20Threadora%2C%20I%27d%20like%20to%20order%20a%20Floral%20Coaster" target="_blank" rel="noopener">Order on WhatsApp →</a>
+        </div>
+      </article>
+
+      <!-- Coaster basic -->
+      <article class="card tall reveal" data-tilt>
+        <div class="card-img-wrap">
+          <img class="card-img-fill" src="https://imgproxy.gamma.app/resize/quality:60/resizing_type:fit/width:400/https://cdn.gamma.app/3kjqfvk4hgvlzyf/232e0e1724cd42ddbaab9ecf88c32185/original/PHOTO-2026-04-27-16-24-39.jpg" alt="" aria-hidden="true">
+          <img class="card-img-main" src="https://imgproxy.gamma.app/resize/quality:85/resizing_type:fit/width:900/https://cdn.gamma.app/3kjqfvk4hgvlzyf/232e0e1724cd42ddbaab9ecf88c32185/original/PHOTO-2026-04-27-16-24-39.jpg" alt="Coaster" loading="lazy">
+        </div>
+        <div class="card-overlay">
+          <div class="card-name">Coaster</div>
+          <div class="card-meta"><span class="card-price">Rs 120</span><span>Home</span></div>
+          <a class="card-cta" href="https://wa.me/919901046979?text=Hi%20Threadora%2C%20I%27d%20like%20to%20order%20a%20Coaster" target="_blank" rel="noopener">Order →</a>
+        </div>
+      </article>
+
+      <!-- Bear & Gingham -->
+      <article class="card short reveal" data-tilt>
+        <span class="card-tag">Set</span>
+        <div class="card-img-wrap">
+          <img class="card-img-fill" src="https://imgproxy.gamma.app/resize/quality:60/resizing_type:fit/width:400/https://cdn.gamma.app/3kjqfvk4hgvlzyf/d382ca596cd447c2b0b8330d29e42242/original/PHOTO-2026-04-27-16-25-16.jpg" alt="" aria-hidden="true">
+          <img class="card-img-main" src="https://imgproxy.gamma.app/resize/quality:85/resizing_type:fit/width:900/https://cdn.gamma.app/3kjqfvk4hgvlzyf/d382ca596cd447c2b0b8330d29e42242/original/PHOTO-2026-04-27-16-25-16.jpg" alt="Bear and gingham coasters" loading="lazy">
+        </div>
+        <span class="colour-note">Colour options available</span>
+        <div class="card-overlay">
+          <div class="card-name">Bear & Gingham Coasters</div>
+          <div class="card-meta"><span class="card-price">Rs 80 each</span><span>Home</span></div>
+          <a class="card-cta" href="https://wa.me/919901046979?text=Hi%20Threadora%2C%20I%27d%20like%20to%20order%20Bear%20%26%20Gingham%20Coasters" target="_blank" rel="noopener">Order →</a>
+        </div>
+      </article>
+
+      <!-- Shoulder Bag main -->
+      <article class="card wide reveal" data-tilt>
+        <span class="card-tag">Hero piece</span>
+        <span class="swatches">
+          <span class="swatch" style="background:#2C1A12"></span>
+          <span class="swatch" style="background:#C2847A"></span>
+          <span class="swatch" style="background:#F5ECD7"></span>
+        </span>
+        <div class="card-img-wrap">
+          <img class="card-img-fill" src="https://imgproxy.gamma.app/resize/quality:60/resizing_type:fit/width:400/https://cdn.gamma.app/3kjqfvk4hgvlzyf/4430f41dd1214392ad5be030d02cfc87/original/PHOTO-2026-04-27-16-26-03.jpg" alt="" aria-hidden="true">
+          <img class="card-img-main" src="https://imgproxy.gamma.app/resize/quality:85/resizing_type:fit/width:1400/https://cdn.gamma.app/3kjqfvk4hgvlzyf/4430f41dd1214392ad5be030d02cfc87/original/PHOTO-2026-04-27-16-26-03.jpg" alt="Shoulder bag" loading="lazy">
+        </div>
+        <span class="colour-note">Colour options available — bag and bow</span>
+        <div class="card-overlay">
+          <div class="card-name">Shoulder Bag</div>
+          <div class="card-meta"><span class="card-price">Rs 240</span><span>Carry</span></div>
+          <a class="card-cta" href="https://wa.me/919901046979?text=Hi%20Threadora%2C%20I%27d%20like%20to%20order%20a%20Shoulder%20Bag" target="_blank" rel="noopener">Order on WhatsApp →</a>
+        </div>
+      </article>
+
+      <!-- Floral Coaster (flower form) -->
+      <article class="card short reveal" data-tilt>
+        <span class="card-tag">Flower form</span>
+        <div class="card-img-wrap">
+          <img class="card-img-fill" src="https://imgproxy.gamma.app/resize/quality:60/resizing_type:fit/width:400/https://cdn.gamma.app/3kjqfvk4hgvlzyf/bf7e461a382747318de25d611d219243/optimized/IMG_4359.jpg" alt="" aria-hidden="true">
+          <img class="card-img-main" src="https://imgproxy.gamma.app/resize/quality:85/resizing_type:fit/width:900/https://cdn.gamma.app/3kjqfvk4hgvlzyf/bf7e461a382747318de25d611d219243/optimized/IMG_4359.jpg" alt="Floral coaster" loading="lazy">
+        </div>
+        <div class="card-overlay">
+          <div class="card-name">Floral Coaster</div>
+          <div class="card-meta"><span class="card-price">Rs 150</span><span>Home</span></div>
+          <a class="card-cta" href="https://wa.me/919901046979?text=Hi%20Threadora%2C%20I%27d%20like%20to%20order%20a%20Floral%20Coaster" target="_blank" rel="noopener">Order →</a>
+        </div>
+      </article>
+
+      <!-- Keychains -->
+      <article class="card feature reveal" data-tilt>
+        <span class="card-tag">Mini</span>
+        <div class="card-img-wrap">
+          <img class="card-img-fill" src="https://imgproxy.gamma.app/resize/quality:60/resizing_type:fit/width:400/https://cdn.gamma.app/3kjqfvk4hgvlzyf/8669c9bd38354b62a30cc192f812452f/original/6fae542c-e72b-4234-997d-60633382d936.jpg" alt="" aria-hidden="true">
+          <img class="card-img-main" src="https://imgproxy.gamma.app/resize/quality:85/resizing_type:fit/width:1200/https://cdn.gamma.app/3kjqfvk4hgvlzyf/8669c9bd38354b62a30cc192f812452f/original/6fae542c-e72b-4234-997d-60633382d936.jpg" alt="Keychains" loading="lazy">
+        </div>
+        <span class="colour-note">Colour options available</span>
+        <div class="card-overlay">
+          <div class="card-name">Keychains</div>
+          <div class="card-meta"><span class="card-price">Rs 65 each</span><span>Mini</span></div>
+          <a class="card-cta" href="https://wa.me/919901046979?text=Hi%20Threadora%2C%20I%27d%20like%20to%20order%20Keychains" target="_blank" rel="noopener">Order on WhatsApp →</a>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- Why Handmade -->
+<section class="why">
+  <div class="container">
+    <div class="reveal" style="text-align:center; max-width: 38ch; margin: 0 auto;">
+      <div class="section-eyebrow" style="justify-content:center">Why handmade matters</div>
+      <h2 class="section-title" style="margin: 0 auto;">Made slowly. Made well.</h2>
+    </div>
+    <div class="why-grid">
+      <div class="why-item reveal"><h4>Independent artisans</h4><p>Every piece supports a small, independent maker.</p></div>
+      <div class="why-item reveal" style="transition-delay:.1s"><h4>A human story</h4><p>Each piece carries the time and care of the hands that made it.</p></div>
+      <div class="why-item reveal" style="transition-delay:.2s"><h4>Custom orders</h4><p>Custom orders are welcome anytime — just message us.</p></div>
+      <div class="why-item reveal" style="transition-delay:.3s"><h4>Sustainable yarn</h4><p>Made with sustainable materials, in small batches.</p></div>
+    </div>
+  </div>
+</section>
+
+<svg class="stitch-divider reveal" viewBox="0 0 1240 30" preserveAspectRatio="none" aria-hidden="true">
+  <path d="M0,15 Q 155,30 310,15 T 620,15 T 930,15 T 1240,15"/>
+</svg>
+
+<!-- Community / Values -->
+<section class="values" id="community">
+  <div class="container">
+    <div class="values-grid">
+      <div class="reveal">
+        <div class="section-eyebrow">Our Community</div>
+        <h2 class="section-title">The spirit & flow of crochet.</h2>
+        <p style="max-width:50ch; color: rgba(44,26,18,.8)">Crochet is more than craft — it's connection. Every purchase supports an independent maker and joins you to a growing community of yarn lovers who believe in the beauty of slow, intentional making.</p>
+        <div class="pull-quote">
+          <p>💛 Giving Back: a portion of every sale is donated to support yarn arts education programs for underprivileged youth — because creativity belongs to everyone.</p>
+        </div>
+      </div>
+
+      <div class="reveal" style="transition-delay:.2s">
+        <div class="yarn-illo">
+          <div class="yarn-ball">
+            <span class="yarn-thread"></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Closing line -->
+<section class="closing">
+  <div class="container reveal">
+    <div class="section-eyebrow" style="justify-content:center">The promise</div>
+    <h2>Crafted with passion, delivered with care.</h2>
+    <p>Every order is packaged with love and sent with gratitude. Thank you for choosing handmade — it truly means the world.</p>
+  </div>
+</section>
+
+<!-- Contact -->
+<section class="contact" id="contact">
+  <div class="container">
+    <div class="reveal" style="text-align:center">
+      <div class="section-eyebrow" style="justify-content:center">Say hello</div>
+      <h2 class="contact-title">Made <span class="outline-text">just</span> for you.</h2>
+      <a class="wa-btn" id="waBtn" href="https://wa.me/919901046979" target="_blank" rel="noopener">
+        WhatsApp 99010 46979
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+    </div>
+
+    <div class="contact-grid reveal">
+      <div class="contact-block">
+        <h4>Custom orders</h4>
+        <p>Have a colour or piece in mind? Message us on WhatsApp — we'll make it for you.</p>
+      </div>
+      <div class="contact-divider"></div>
+      <div class="contact-block" style="text-align:center">
+        <div class="qr-wrap">
+          <img src="https://imgproxy.gamma.app/resize/quality:80/resizing_type:fit/width:600/https://cdn.gamma.app/3kjqfvk4hgvlzyf/e10cf9be6599437b995d4556cf7e3d3e/original/Screenshot-2026-04-27-at-7.54.48-PM.png" alt="Threadora WhatsApp QR code" loading="lazy">
+        </div>
+        <div class="qr-caption">Scan to chat on WhatsApp</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-brand">Threadora</div>
+  <div class="footer-tag">handmade with love</div>
+  <div class="footer-meta">© 2026 Threadora · All rights reserved</div>
+</footer>
+
+<script>
+  /* Cursor */
+  (function(){
+    if (window.matchMedia('(max-width: 820px)').matches) return;
+    const dot = document.getElementById('cursorDot');
+    const ring = document.getElementById('cursorRing');
+    let mx = 0, my = 0, rx = 0, ry = 0;
+    window.addEventListener('mousemove', e => {
+      mx = e.clientX; my = e.clientY;
+      dot.style.transform = `translate(${mx}px, ${my}px) translate(-50%,-50%)`;
+    });
+    function tick(){
+      rx += (mx - rx) * 0.15;
+      ry += (my - ry) * 0.15;
+      ring.style.transform = `translate(${rx}px, ${ry}px) translate(-50%,-50%)`;
+      requestAnimationFrame(tick);
+    }
+    tick();
+    document.querySelectorAll('a, button, .card').forEach(el => {
+      el.addEventListener('mouseenter', () => ring.classList.add('hover'));
+      el.addEventListener('mouseleave', () => ring.classList.remove('hover'));
+    });
+  })();
+
+  /* Nav */
+  (function(){
+    const nav = document.getElementById('nav');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 200) nav.classList.add('show'); else nav.classList.remove('show');
+    }, { passive: true });
+  })();
+
+  /* Hero parallax */
+  (function(){
+    const bg = document.getElementById('heroBg');
+    window.addEventListener('scroll', () => {
+      const y = window.scrollY;
+      if (y < window.innerHeight * 1.2){
+        bg.style.transform = `translateY(${y * 0.3}px)`;
+      }
+    }, { passive: true });
+  })();
+
+  /* Reveal */
+  (function(){
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting){
+          e.target.classList.add('visible');
+          io.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.15 });
+    document.querySelectorAll('.reveal, .stitch-divider, .card').forEach(el => io.observe(el));
+  })();
+
+  /* Tilt */
+  (function(){
+    document.querySelectorAll('[data-tilt]').forEach(card => {
+      card.addEventListener('mousemove', (e) => {
+        const r = card.getBoundingClientRect();
+        const x = (e.clientX - r.left) / r.width - 0.5;
+        const y = (e.clientY - r.top) / r.height - 0.5;
+        card.style.transform = `perspective(900px) rotateX(${-y * 6}deg) rotateY(${x * 8}deg) translateY(-4px)`;
+      });
+      card.addEventListener('mouseleave', () => { card.style.transform = ''; });
+    });
+  })();
+
+  /* Magnetic WA */
+  (function(){
+    const btn = document.getElementById('waBtn');
+    if (!btn) return;
+    const radius = 90;
+    window.addEventListener('mousemove', (e) => {
+      const r = btn.getBoundingClientRect();
+      const cx = r.left + r.width/2;
+      const cy = r.top + r.height/2;
+      const dx = e.clientX - cx;
+      const dy = e.clientY - cy;
+      const dist = Math.hypot(dx, dy);
+      if (dist < radius * 2){
+        const f = (1 - Math.min(dist, radius * 2) / (radius * 2)) * 0.4;
+        btn.style.transform = `translate(${dx * f}px, ${dy * f}px)`;
+      } else {
+        btn.style.transform = '';
+      }
+    });
+  })();
+</script>
+</body>
+</html>
